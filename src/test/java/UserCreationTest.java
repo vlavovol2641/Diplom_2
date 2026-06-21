@@ -40,4 +40,26 @@ public class UserCreationTest extends BaseUserTest {
                 .body("success", is(false))
                 .body("message", is("Email, password and name are required fields"));
     }
+
+    @Test
+    @DisplayName("Нельзя создать пользователя без почты POST /api/auth/register")
+    public void cannotCreateUserWithoutEmail() {
+        user.setEmail("");
+        userSteps.registerUser(user)
+                .then()
+                .statusCode(403)
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
+    }
+
+    @Test
+    @DisplayName("Нельзя создать пользователя без имени POST /api/auth/register")
+    public void cannotCreateUserWithoutName() {
+        user.setName("");
+        userSteps.registerUser(user)
+                .then()
+                .statusCode(403)
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
+    }
 }

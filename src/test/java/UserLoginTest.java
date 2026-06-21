@@ -27,11 +27,24 @@ public class UserLoginTest extends BaseUserTest {
     }
 
     @Test
-    @DisplayName("Нельзя войти с неверным логином и паролем POST /api/auth/login")
-    public void cannotLoginWithWrongCredentials() {
+    @DisplayName("Нельзя войти с неверным паролем POST /api/auth/login")
+    public void cannotLoginWithWrongPassword() {
         User wrongUser = new User();
         wrongUser.setEmail(user.getEmail());
         wrongUser.setPassword("WrongPassword123");
+        userSteps.loginUser(wrongUser)
+                .then()
+                .statusCode(401)
+                .body("success", is(false))
+                .body("message", is("email or password are incorrect"));
+    }
+
+    @Test
+    @DisplayName("Нельзя войти с неверным логином POST /api/auth/login")
+    public void cannotLoginWithWrongEmail() {
+        User wrongUser = new User();
+        wrongUser.setEmail("WrongEmail@yandex.ru");
+        wrongUser.setPassword(user.getPassword());
         userSteps.loginUser(wrongUser)
                 .then()
                 .statusCode(401)
